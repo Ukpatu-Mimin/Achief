@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hey You ❤️</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            blush: "#FADADD",
+            rose: "#B76E79",
+            deep: "#5A1E2C",
+            cream: "#FFF5F7"
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .heart {
+      position: absolute;
+      color: #FADADD;
+      animation: float 8s linear infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) scale(0.8); opacity: 0; }
+      10% { opacity: 1; }
+      100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+    }
+
+    .flip-card {
+      perspective: 1000px;
+    }
+
+    .flip-card-inner {
+      transition: transform 0.8s;
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-front, .flip-back {
+      backface-visibility: hidden;
+    }
+
+    .flip-back {
+      transform: rotateY(180deg);
+    }
+  </style>
+</head>
+
+<body class="bg-cream text-deep overflow-x-hidden">
+
+  <!-- FLOATING HEARTS -->
+  <div id="hearts-container"></div>
+
+  <!-- HERO SECTION -->
+  <section class="min-h-screen flex flex-col items-center justify-center text-center px-6 relative">
+
+    <h1 class="text-4xl md:text-6xl font-bold mb-6">
+      Hey You… ❤️
+    </h1>
+
+    <p class="text-lg md:text-xl max-w-2xl mb-8">
+      I built something for you.  
+      Because loving you feels like building something beautiful.
+    </p>
+
+    <button onclick="scrollToLove()" 
+      class="bg-rose hover:bg-deep text-white px-8 py-3 rounded-full shadow-lg transition">
+      Click Me (Trust Me)
+    </button>
+
+  </section>
+
+  <!-- MEMORIES SECTION -->
+<section class="py-20 px-6 text-center bg-blush/30" id="memories">
+
+  <h2 class="text-3xl md:text-4xl font-bold mb-12">
+    My favourite Pictures of You 📸
+  </h2>
+
+  <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+
+    <!-- IMAGE 1 -->
+    <div class="rounded-2xl overflow-hidden shadow-xl transform hover:scale-105 transition duration-500">
+      <img src="Us 1.jpeg" 
+           alt="Us 1"
+           class="w-full h-80 object-contain">
+    </div>
+
+    <!-- IMAGE 2 -->
+    <div class="rounded-2xl overflow-hidden shadow-xl transform hover:scale-105 transition duration-500">
+      <img src="Us 2.jpeg" 
+           alt="Us 2"
+           class="w-full h-80 object-contain">
+    </div>
+
+    <!-- VIDEO -->
+    <div class="rounded-2xl overflow-hidden shadow-xl bg-white p-2 transform hover:scale-105 transition duration-500">
+      <video controls class="w-full h-80 object-cover rounded-xl">
+        <source src="lovevideo.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+
+  </div>
+
+</section>
+
+
+  <!-- WHY I LOVE YOU SECTION -->
+  <section id="love" class="py-20 px-6 text-center">
+
+    <h2 class="text-3xl md:text-4xl font-bold mb-12">
+      Reasons I Love You
+    </h2>
+
+    <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+
+      <!-- CARD 1 -->
+      <div class="flip-card cursor-pointer" onclick="flip(this)">
+        <div class="flip-card-inner bg-blush rounded-2xl shadow-xl p-10 h-60">
+          <div class="flip-front flex items-center justify-center h-full font-semibold">
+            Click to Reveal 💌
+          </div>
+          <div class="flip-back flex items-center justify-center h-full text-center px-4">
+            You are soooo kind, Thoughtful, and Caring.
+            and you love so deeply.
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 2 -->
+      <div class="flip-card cursor-pointer" onclick="flip(this)">
+        <div class="flip-card-inner bg-blush rounded-2xl shadow-xl p-10 h-60">
+          <div class="flip-front flex items-center justify-center h-full font-semibold">
+            Click to Reveal 💌
+          </div>
+          <div class="flip-back flex items-center justify-center h-full text-center px-4">
+            You’re soft in ways the world  
+            doesn’t get to see. But I do.
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 3 -->
+      <div class="flip-card cursor-pointer" onclick="flip(this)">
+        <div class="flip-card-inner bg-blush rounded-2xl shadow-xl p-10 h-60">
+          <div class="flip-front flex items-center justify-center h-full font-semibold">
+            Click to Reveal 💌
+          </div>
+          <div class="flip-back flex items-center justify-center h-full text-center px-4">
+            You love me intentionally,Thank you for being a constant in my life.  
+            And that means everything.
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FINAL SECTION -->
+  <section class="py-20 text-center px-6">
+
+    <h2 class="text-3xl md:text-5xl font-bold mb-6">
+      I Choose You.
+    </h2>
+
+    <p class="max-w-2xl mx-auto mb-8 text-lg">
+      Not just today. Not just because it's Valentine's Day.  
+      I choose you in the quiet. In the chaos.  
+      In the laughter. In the softness.  
+      In every version of life.
+    </p>
+
+    <button onclick="showForever()" 
+      class="bg-deep hover:bg-rose text-white px-8 py-3 rounded-full shadow-lg transition">
+      Forever?
+    </button>
+
+    <p id="foreverText" class="mt-6 text-xl hidden">
+      You’re stuck with me. 💞
+    </p>
+
+  </section>
+
+  <script>
+    function scrollToLove() {
+      document.getElementById("love").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function flip(card) {
+      card.classList.toggle("flipped");
+    }
+
+    function showForever() {
+      document.getElementById("foreverText").classList.remove("hidden");
+    }
+
+    // Floating hearts generator
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 20 + 15 + "px";
+      heart.style.animationDuration = Math.random() * 5 + 5 + "s";
+      document.getElementById("hearts-container").appendChild(heart);
+
+      setTimeout(() => heart.remove(), 8000);
+    }
+
+    setInterval(createHeart, 600);
+  </script>
+
+</body>
+</html>
